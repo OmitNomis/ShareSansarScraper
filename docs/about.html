@@ -202,10 +202,10 @@
           <article class="card content-card">
             <h3>How it works</h3>
             <p>
-              A Scrapy spider runs on a daily GitHub Action, pulls the latest
-              &ldquo;today&rsquo;s share price&rdquo; table, saves it as a dated
-              CSV, and rebuilds the combined Excel workbook &mdash; all committed
-              straight back to the repo.
+              A small Python scraper runs on a daily GitHub Action, makes one
+              request for the &ldquo;today&rsquo;s share price&rdquo; table and
+              saves it as a CSV named after the session date. The site, JSON API
+              and Excel workbook are rebuilt from those CSVs on every update.
             </p>
           </article>
 
