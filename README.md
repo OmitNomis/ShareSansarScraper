@@ -2,9 +2,9 @@
 
 A self-updating archive of daily share prices from the Nepal Stock Exchange (NEPSE). A small Python scraper reads the [ShareSansar today's-share-price page](https://www.sharesansar.com/today-share-price) once per trading day via GitHub Actions, saves the session as a CSV, and publishes a static site with a JSON API and an Excel download.
 
-[![Last updated](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FOmitNomis%2FShareSansarScraper%2Fmaster%2Fdocs%2Fapi%2Fmeta.json&query=%24.lastUpdated&label=last%20updated&color=brightgreen)](https://omitnomis.github.io/ShareSansarScraper/)
-[![Trading days](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FOmitNomis%2FShareSansarScraper%2Fmaster%2Fdocs%2Fapi%2Fmeta.json&query=%24.tradingDays&label=trading%20days&color=blue)](https://omitnomis.github.io/ShareSansarScraper/download.html)
-[![Symbols tracked](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FOmitNomis%2FShareSansarScraper%2Fmaster%2Fdocs%2Fapi%2Fmeta.json&query=%24.symbols&label=symbols&color=orange)](https://omitnomis.github.io/ShareSansarScraper/stock.html)
+[![Last updated](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fomitnomis.github.io%2FShareSansarScraper%2Fapi%2Fmeta.json&query=%24.lastUpdated&label=last%20updated&color=brightgreen)](https://omitnomis.github.io/ShareSansarScraper/)
+[![Trading days](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fomitnomis.github.io%2FShareSansarScraper%2Fapi%2Fmeta.json&query=%24.tradingDays&label=trading%20days&color=blue)](https://omitnomis.github.io/ShareSansarScraper/download.html)
+[![Symbols tracked](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fomitnomis.github.io%2FShareSansarScraper%2Fapi%2Fmeta.json&query=%24.symbols&label=symbols&color=orange)](https://omitnomis.github.io/ShareSansarScraper/stock.html)
 
 ## 🌐 Live site
 
