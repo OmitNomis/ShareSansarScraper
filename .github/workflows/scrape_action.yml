@@ -1,0 +1,82 @@
+name: Scrape and deploy
+
+on:
+  schedule:
+    - cron: "15 11 * * *" # 11:15 UTC = 17:00 Nepal time, after the market closes
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+concurrency:
+  group: scrape-and-deploy
+  cancel-in-progress: false
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Scrape today's session
+        run: python scrape.py
+
+      - name: Commit the new CSV
+        id: commit
+        run: |
+          git add docs/Data/*.csv
+          if git diff --staged --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add session $(git diff --staged --name-only | xargs -n1 basename | sed 's/\.csv$//' | tr '\n' ' ')"
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: scrape
+    # Rebuild on every push, but on the daily run only when a session was added.
+    if: needs.scrape.outputs.changed == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master # include the CSV the scrape job just pushed
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Build JSON API, chart pages and sitemap
+        run: python build_site_data.py
+
+      - name: Build Excel workbook and file list
+        run: python build_downloads.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
