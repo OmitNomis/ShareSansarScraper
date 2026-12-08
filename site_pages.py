@@ -214,7 +214,7 @@ NAV = """
 FOOTER = """
     <footer class="site-footer">
       <div class="wrap">
-        <p>Data sourced from ShareSansar. Unofficial archive, not affiliated.</p>
+        <p>Data from ShareSansar (originally NEPSE). It is not ours and not covered by this project's license. Unofficial archive, not affiliated.</p>
         <p>Made with <span class="heart" aria-hidden="true">&#10084;</span><span class="sr-only">love</span> by
           <a href="https://github.com/OmitNomis" target="_blank" rel="noopener noreferrer">OmitNomis</a></p>
       </div>
@@ -272,7 +272,7 @@ def symbol_page(symbol, st, neighbours):
     description = (
         f"{symbol} share price on NEPSE: {fmt_price(st['lastPrice'])} on "
         f"{fmt_date(st['lastDate'])} ({fmt_pct(st['dayPct'])}). 52-week range "
-        f"{fmt_price(st['low52'])} to {fmt_price(st['high52'])}. Free daily price "
+        f"{fmt_price(st['low52'])} to {fmt_price(st['high52'])}. Daily price "
         f"chart and history since {fmt_date(st['firstDate'])}, downloadable."
     )
 
@@ -370,8 +370,8 @@ def symbol_page(symbol, st, neighbours):
                 ),
                 "url": url,
                 "temporalCoverage": f"{st['firstDate']}/{st['lastDate']}",
-                "isAccessibleForFree": True,
-                "creator": {"@type": "Person", "name": "OmitNomis", "url": "https://github.com/OmitNomis"},
+                "creator": {"@type": "Organization", "name": "ShareSansar", "url": "https://www.sharesansar.com/"},
+                "creditText": "Data from ShareSansar (originally NEPSE). Unofficial archive; no rights to the data are granted.",
                 "distribution": [
                     {
                         "@type": "DataDownload",

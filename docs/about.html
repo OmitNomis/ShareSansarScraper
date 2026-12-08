@@ -8,10 +8,10 @@
     </title>
     <meta
       name="description"
-      content="About the NEPSE Archive — a free, auto-updated history of Nepal Stock Exchange (NEPSE) share prices scraped daily from ShareSansar for market analysis, research and education." />
+      content="About the NEPSE Archive — an unofficial, auto-updated archive of Nepal Stock Exchange (NEPSE) share prices scraped daily from ShareSansar. The data belongs to ShareSansar and NEPSE." />
     <meta
       name="keywords"
-      content="about NEPSE archive, NEPSE historical data, Nepal Stock Exchange data, NEPSE data source, ShareSansar scraper, NEPSE data for research, NEPSE open data, Nepal share market data" />
+      content="about NEPSE archive, NEPSE historical data, Nepal Stock Exchange data, NEPSE data source, ShareSansar scraper, NEPSE data for research, Nepal share market data" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="author" content="OmitNomis" />
     <meta name="theme-color" content="#bcff3c" />
@@ -39,7 +39,7 @@
       content="About — NEPSE Historical Data Archive | Nepal Stock Exchange" />
     <meta
       property="og:description"
-      content="A free, auto-updated history of Nepal Stock Exchange (NEPSE) share prices scraped daily from ShareSansar for analysis and research." />
+      content="An unofficial, auto-updated archive of Nepal Stock Exchange (NEPSE) share prices scraped daily from ShareSansar." />
     <meta
       property="og:url"
       content="https://omitnomis.github.io/ShareSansarScraper/about.html" />
@@ -50,14 +50,14 @@
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="NEPSE // Archive — Nepal Stock Exchange share-price history, free to download" />
+      content="NEPSE // Archive — unofficial Nepal Stock Exchange share-price history" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
       content="About — NEPSE Historical Data Archive" />
     <meta
       name="twitter:description"
-      content="A free, auto-updated history of NEPSE share prices for analysis and research." />
+      content="An unofficial, auto-updated archive of NEPSE share prices scraped from ShareSansar." />
     <meta
       name="twitter:image"
       content="https://omitnomis.github.io/ShareSansarScraper/assets/og-image.png" />
@@ -181,22 +181,21 @@
       <section class="section" aria-labelledby="about-heading">
         <div class="section-head">
           <span class="kicker">Project overview</span>
-          <h2 id="about-heading">An open dump of NEPSE history</h2>
+          <h2 id="about-heading">An unofficial NEPSE price archive</h2>
         </div>
 
         <div class="about-grid">
           <article class="card content-card">
             <h3>What we do</h3>
             <p>
-              This project archives historical NEPSE (Nepal Stock Exchange) data
-              from ShareSansar and makes it freely accessible for:
+              This project is a scraper and a website. Once per trading day it
+              saves a snapshot of ShareSansar's public share-price table, and
+              the site lets you browse, chart and download those snapshots.
             </p>
-            <ul>
-              <li>Market analysis and research</li>
-              <li>Historical trend analysis</li>
-              <li>Data-driven investment decisions</li>
-              <li>Academic and educational use</li>
-            </ul>
+            <p>
+              The data is not ours. It belongs to ShareSansar and NEPSE, and
+              this project does not grant any rights to it.
+            </p>
           </article>
 
           <article class="card content-card">
@@ -212,9 +211,11 @@
           <article class="card content-card">
             <h3>Data source</h3>
             <p>
-              All data is sourced from ShareSansar, a leading financial portal in
-              Nepal. This is an unofficial archive and is not affiliated with
-              ShareSansar or NEPSE.
+              All data is scraped from ShareSansar and originally comes from
+              NEPSE. This is an unofficial archive and is not affiliated with
+              ShareSansar or NEPSE. The code is MIT licensed; the data is not
+              covered by that license, so check ShareSansar's terms before
+              reusing or redistributing it.
             </p>
           </article>
 
@@ -232,7 +233,7 @@
       <section class="section" aria-labelledby="api-heading">
         <div class="section-head">
           <span class="kicker">For developers</span>
-          <h2 id="api-heading">Free JSON API</h2>
+          <h2 id="api-heading">JSON API</h2>
           <p>
             Alongside the CSVs, every trading day is also published as small JSON
             files &mdash; no auth, no rate limits. Fetch them straight into your
@@ -277,7 +278,7 @@
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>Data sourced from ShareSansar. Unofficial archive, not affiliated.</p>
+        <p>Data from ShareSansar (originally NEPSE). It is not ours and not covered by this project's license. Unofficial archive, not affiliated.</p>
         <p>
           Made with <span class="heart" aria-hidden="true">&#10084;</span
           ><span class="sr-only">love</span> by
