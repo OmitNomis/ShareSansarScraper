@@ -6,6 +6,9 @@
 The page states which session it shows ("As of : YYYY-MM-DD"), so the CSV is
 named after that date, not after the clock. On weekends and holidays the page
 still shows the last session; that file already exists, so nothing is written.
+During trading hours the page shows today's session with live, unfinished
+prices, so a run before the close writes nothing (a late scheduled run must not
+archive half a day, because a later run would then skip that date).
 
 Exit codes: 0 = saved or already had it, 1 = the page could not be read.
 """
@@ -15,13 +18,16 @@ import csv
 import os
 import re
 import sys
-from datetime import date
+from datetime import date, datetime, time
+from zoneinfo import ZoneInfo
 
 import requests
 from lxml import html
 
 URL = "https://www.sharesansar.com/today-share-price"
 DATA_DIR = os.path.join("docs", "Data")
+NEPAL = ZoneInfo("Asia/Kathmandu")
+CLOSED_AFTER = time(15, 30)  # NEPSE trades 11:00-15:00 Nepal time; 30 min margin
 USER_AGENT = "ShareSansarScraper (+https://github.com/OmitNomis/ShareSansarScraper)"
 
 
@@ -66,6 +72,12 @@ def parse(page):
     return session, header, rows
 
 
+def still_trading(session, now=None):
+    """True if the page shows today's session and the market may not have closed yet."""
+    now = now or datetime.now(NEPAL)
+    return session == now.date() and now.time() < CLOSED_AFTER
+
+
 def save(session, header, rows, data_dir=DATA_DIR):
     """Write the CSV unless the session is already archived. Returns the path or None."""
     path = os.path.join(data_dir, session.strftime("%Y_%m_%d") + ".csv")
@@ -97,6 +109,10 @@ def main(argv=None):
     except (requests.RequestException, ValueError, OSError) as exc:
         print(f"scrape failed: {exc}", file=sys.stderr)
         return 1
+
+    if still_trading(session):
+        print(f"session {session} is still trading; not saving a partial day")
+        return 0
 
     path = save(session, header, rows, args.data_dir)
     if path:

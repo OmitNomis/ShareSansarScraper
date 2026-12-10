@@ -3,6 +3,7 @@ name: Scrape and deploy
 on:
   schedule:
     - cron: "15 11 * * *" # 11:15 UTC = 17:00 Nepal time, after the market closes
+    - cron: "15 14 * * *" # 20:00 Nepal time: backup in case the first run is delayed (a saved session is skipped)
   push:
     branches: [master]
   workflow_dispatch:
